@@ -1,0 +1,160 @@
+---
+/**
+ * Navbar fija, transparente al inicio.
+ * Al hacer scroll se vuelve sólida (slate-950/90 + backdrop-blur).
+ * Incluye menú hamburguesa animado para móvil.
+ */
+const links = [
+  { href: '/',           label: 'Inicio' },
+  { href: '/servicios',  label: 'Servicios' },
+  { href: '/proyectos',  label: 'Proyectos' },
+  { href: '/nosotros',   label: 'Nosotros' },
+  { href: '/contacto',   label: 'Contacto' },
+];
+
+const path = Astro.url.pathname;
+// Normaliza trailing slash para comparación
+const current = path.endsWith('/') && path !== '/' ? path.slice(0, -1) : path;
+---
+
+<header
+  id="navbar"
+  class="fixed inset-x-0 top-0 z-50 transition-all duration-300"
+>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between h-16 lg:h-20">
+
+      <!-- Logo blanco para fondo oscuro -->
+      <a href="/" class="flex items-center shrink-0" aria-label="MD Solutions — Inicio">
+        <img
+          src="/images/MD_Logo_Blanco_SinFondo.png"
+          alt="MD Solutions"
+          width="160"
+          height="40"
+          class="h-9 w-auto"
+        />
+      </a>
+
+      <!-- Desktop nav -->
+      <nav class="hidden lg:flex items-center gap-1" aria-label="Navegación principal">
+        {links.map(({ href, label }) => (
+          <a
+            href={href}
+            class:list={[
+              'px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200',
+              current === href
+                ? 'text-indigo-400 bg-indigo-500/10'
+                : 'text-slate-300 hover:text-white hover:bg-white/5',
+            ]}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+
+      <!-- CTA + hamburger -->
+      <div class="flex items-center gap-3">
+        <a
+          href="/contacto"
+          class="hidden lg:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl
+                 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold
+                 transition-all duration-200 shadow-lg shadow-indigo-500/25
+                 hover:shadow-indigo-500/40 hover:-translate-y-px"
+        >
+          Consulta gratis
+          <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/>
+          </svg>
+        </a>
+
+        <!-- Hamburger -->
+        <button
+          id="nav-toggle"
+          class="lg:hidden w-10 h-10 flex flex-col items-center justify-center gap-1.5
+                 rounded-lg hover:bg-white/5 transition-colors"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+        >
+          <span class="bar block w-5 h-0.5 bg-slate-300 rounded-full transition-all duration-300 origin-center"></span>
+          <span class="bar block w-5 h-0.5 bg-slate-300 rounded-full transition-all duration-300"></span>
+          <span class="bar block w-5 h-0.5 bg-slate-300 rounded-full transition-all duration-300 origin-center"></span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile menu -->
+  <div
+    id="mobile-menu"
+    class="hidden lg:hidden border-t border-slate-800 bg-slate-950/95 backdrop-blur-xl"
+    role="navigation"
+    aria-label="Menú móvil"
+  >
+    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-col gap-1">
+      {links.map(({ href, label }) => (
+        <a
+          href={href}
+          class:list={[
+            'px-4 py-3 rounded-lg text-sm font-medium transition-colors',
+            current === href
+              ? 'text-indigo-400 bg-indigo-500/10'
+              : 'text-slate-300 hover:text-white hover:bg-white/5',
+          ]}
+        >
+          {label}
+        </a>
+      ))}
+      <a
+        href="/contacto"
+        class="mt-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500
+               text-white text-sm font-semibold text-center transition-colors"
+      >
+        Consulta gratis
+      </a>
+    </div>
+  </div>
+</header>
+
+<script>
+  /* ── Scroll: vuelve el navbar sólido ── */
+  const navbar = document.getElementById('navbar')!;
+  const onScroll = () => {
+    if (window.scrollY > 24) {
+      navbar.classList.add('bg-slate-950/90', 'backdrop-blur-xl', 'border-b', 'border-slate-800/80');
+    } else {
+      navbar.classList.remove('bg-slate-950/90', 'backdrop-blur-xl', 'border-b', 'border-slate-800/80');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // estado inicial
+
+  /* ── Toggle menú móvil con animación hamburguesa → X ── */
+  const btn   = document.getElementById('nav-toggle')!;
+  const menu  = document.getElementById('mobile-menu')!;
+  const [b1, b2, b3] = btn.querySelectorAll<HTMLElement>('.bar');
+
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('hidden');
+    btn.setAttribute('aria-expanded', String(!open));
+
+    if (!open) {
+      b1.style.transform = 'rotate(45deg) translate(3px, 3px)';
+      b2.style.opacity   = '0';
+      b3.style.transform = 'rotate(-45deg) translate(3px, -3px)';
+    } else {
+      b1.style.transform = '';
+      b2.style.opacity   = '';
+      b3.style.transform = '';
+    }
+  });
+
+  /* Cierra el menú al hacer clic en un enlace */
+  menu.querySelectorAll('a').forEach((a) =>
+    a.addEventListener('click', () => {
+      menu.classList.add('hidden');
+      btn.setAttribute('aria-expanded', 'false');
+      b1.style.transform = b2.style.opacity = b3.style.transform = '';
+    })
+  );
+</script>

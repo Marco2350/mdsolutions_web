@@ -1,0 +1,49 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Scroll behavior ───────────────────────────── */
+@layer base {
+  html { scroll-behavior: smooth; }
+
+  /* Selection color */
+  ::selection {
+    background-color: #6366f1;
+    color: #fff;
+  }
+}
+
+/* ── Utility classes ───────────────────────────── */
+@layer utilities {
+  /* Gradient text: indigo → violet */
+  .text-gradient {
+    @apply bg-gradient-to-r from-indigo-400 via-violet-400 to-blue-400 bg-clip-text text-transparent;
+  }
+
+  /* Subtle grid overlay for hero / dark sections */
+  .bg-grid {
+    background-image:
+      linear-gradient(rgba(99,102,241,.06) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(99,102,241,.06) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  /* Card with border + hover lift */
+  .card {
+    @apply bg-slate-900 border border-slate-800 rounded-2xl
+           transition-all duration-300
+           hover:border-indigo-500/50 hover:-translate-y-1
+           hover:shadow-xl hover:shadow-indigo-500/10;
+  }
+
+  /* Scroll-triggered animation — initial state */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .6s ease, transform .6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
