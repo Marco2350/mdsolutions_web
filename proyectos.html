@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Proyectos — MD Solutions</title>
+  <meta name="description" content="Portafolio de MD Solutions: sistemas de control, ERP y tiendas en línea desarrollados a medida para nuestros clientes." />
+  <meta name="theme-color" content="#F5F5F7" />
+
+  <link rel="alternate" hreflang="es" href="proyectos.html" />
+  <link rel="alternate" hreflang="en" href="en/proyectos.html" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+
+  <!-- Tipografía: Outfit -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/responsive.css" />
+  <noscript><style>.reveal { opacity: 1; transform: none; }</style></noscript>
+</head>
+<body>
+
+  <!-- Navegación flotante -->
+  <nav class="dock" aria-label="Navegación principal">
+    <a href="index.html">Inicio</a>
+    <a href="servicios.html">Servicios</a>
+    <a href="nosotros.html">Nosotros</a>
+    <a href="proyectos.html" aria-current="page">Proyectos</a>
+    <a href="contacto.html">Contacto</a>
+  </nav>
+
+  <div class="page">
+
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a href="index.html" class="logo" aria-label="MD Solutions — Inicio">
+          <img src="assets/images/logo-azul.png" alt="MD Solutions" width="132" height="132" />
+        </a>
+        <div class="topbar__actions">
+          <div class="lang" role="group" aria-label="Idioma">
+            <span class="lang__opt is-active" aria-current="true">ES</span><a class="lang__opt" href="en/proyectos.html" lang="en" hreflang="en" aria-label="English version">EN</a>
+          </div>
+          <a href="https://wa.me/50487961319" target="_blank" rel="noopener" class="topbar__link">WhatsApp <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <section class="page-hero">
+        <div class="container">
+          <span class="status status--accent reveal">Portafolio</span>
+          <h1 class="page-hero__title reveal" data-delay="1">Proyectos que <span class="accent">hablan</span> por sí solos</h1>
+          <p class="page-hero__lead reveal" data-delay="2">Cada proyecto es una historia de colaboración, desafíos superados y resultados medibles para nuestros clientes.</p>
+        </div>
+      </section>
+
+      <section class="section section--tight" id="listado">
+        <div class="container">
+          <div class="chips filters reveal" role="group" aria-label="Filtrar proyectos por categoría">
+            <button class="chip filter-btn is-active" data-filter="Todos" aria-pressed="true">Todos</button>
+            <button class="chip filter-btn" data-filter="Sistemas de control" aria-pressed="false">Sistemas de control</button>
+            <button class="chip filter-btn" data-filter="E-commerce" aria-pressed="false">E-commerce</button>
+            <button class="chip filter-btn" data-filter="ERP" aria-pressed="false">ERP</button>
+          </div>
+
+          <div class="projects" id="projects-grid">
+          <article class="project project-item reveal" data-category="Sistemas de control">
+            <div class="project__media" aria-hidden="true">
+              <span class="project__word">WCS</span>
+              <span class="project__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></span>
+            </div>
+            <div class="tags"><span class="tag">Control de producción</span></div>
+            <h3>Sistema de control de producción — WCS</h3>
+            <p>Plataforma a medida para planificar, registrar y dar seguimiento a la producción en planta, con la información de cada etapa en un solo lugar.</p>
+            <div class="project__foot">Cliente · WCS</div>
+          </article>
+          <article class="project project-item reveal" data-category="E-commerce" data-delay="1">
+            <div class="project__media project__media--rose" aria-hidden="true">
+              <span class="project__word">Lirios</span>
+              <span class="project__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 002 1.8h8.9a2 2 0 002-1.6L22 7H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span>
+            </div>
+            <div class="tags"><span class="tag tag--rose">E-commerce</span></div>
+            <h3>Tienda en línea — Lirios Floristería</h3>
+            <p>Sitio web con catálogo de arreglos, carrito de compras y atención por WhatsApp, más un panel de administración para gestionar productos y contenido.</p>
+            <div class="project__foot"><a href="https://liriosfloristeria.com" target="_blank" rel="noopener" class="link-arrow">liriosfloristeria.com <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg></a></div>
+          </article>
+          <article class="project project-item reveal" data-category="ERP" data-delay="2">
+            <div class="project__media project__media--violet" aria-hidden="true">
+              <span class="project__word">ERP</span>
+              <span class="project__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 003 3h7.5a3 3 0 003-3m-13.5 0V9a3 3 0 013-3h7.5a3 3 0 013 3v5.25m-4.5-8.25h.008v.008H15V6zm-7.5 0h.008v.008H7.5V6z"/></svg></span>
+            </div>
+            <div class="tags"><span class="tag tag--violet">ERP</span></div>
+            <h3>ERP empresarial — FPTRAX</h3>
+            <p>Sistema ERP que centraliza los procesos del negocio en una sola plataforma, para operar y decidir con información unificada.</p>
+            <div class="project__foot">Cliente · FPTRAX</div>
+          </article>
+          <article class="project project-item reveal" data-category="Sistemas de control">
+            <div class="project__media project__media--emerald" aria-hidden="true">
+              <span class="project__word">COH</span>
+              <span class="project__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            </div>
+            <div class="tags"><span class="tag tag--emerald">Control agroforestal</span></div>
+            <h3>Sistema de control agroforestal — Fundación COH</h3>
+            <p>Sistema para registrar y dar seguimiento a la gestión agroforestal de la fundación, con datos organizados para su control y consulta.</p>
+            <div class="project__foot">Cliente · Fundación COH</div>
+          </article>
+          <article class="project project-item reveal" data-category="E-commerce" data-delay="1">
+            <div class="project__media project__media--amber" aria-hidden="true">
+              <span class="project__word">Cologne</span>
+              <span class="project__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3h2l2.4 12.2a2 2 0 002 1.8h8.9a2 2 0 002-1.6L22 7H6"/><circle cx="10" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg></span>
+            </div>
+            <div class="tags"><span class="tag tag--amber">E-commerce</span></div>
+            <h3>Tienda en línea — Cologne</h3>
+            <p>Plataforma de comercio electrónico con catálogo de productos y proceso de compra en línea.</p>
+            <div class="project__foot">Cliente · Cologne</div>
+          </article>
+          <article class="project project-item reveal" data-category="Sistemas de control" data-delay="2">
+            <div class="project__media project__media--sky" aria-hidden="true">
+              <span class="project__word">IMLAB</span>
+              <span class="project__icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></span>
+            </div>
+            <div class="tags"><span class="tag tag--sky">Insumos médicos</span></div>
+            <h3>Sistema de control de insumos médicos — IMLAB</h3>
+            <p>Sistema para controlar el inventario y el movimiento de insumos médicos, con trazabilidad de entradas y salidas.</p>
+            <div class="project__foot">Cliente · IMLAB</div>
+          </article>
+          </div>
+
+          <p id="no-results" class="no-results" hidden>No hay proyectos en esta categoría aún. ¡El próximo podría ser el tuyo!</p>
+        </div>
+      </section>
+    </main>
+
+  </div>
+
+  <!-- Footer: queda fijo detrás y se revela al final del scroll -->
+  <footer class="footer">
+    <div class="container footer__main">
+      <p class="footer__lead">¿Tu proyecto podría ser el siguiente? Cuéntanos tu idea y hagámosla realidad.</p>
+      <h2 class="footer__title">Trabajemos juntos</h2>
+      <a href="contacto.html" class="footer__cta">Escríbenos</a>
+    </div>
+    <div class="container footer__bottom">
+      <div>
+        <span><a href="mailto:info@mddesarrolloshn.com">info@mddesarrolloshn.com</a></span>
+        <small>&copy; <span id="footer-year">2026</span> MD Solutions · San Pedro Sula, Honduras</small>
+      </div>
+      <div>
+        <span class="footer__links">
+          <a href="https://www.instagram.com/md_solutions.hn" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://wa.me/50487961319" target="_blank" rel="noopener">WhatsApp</a>
+        </span>
+        <small>Tecnología que impulsa tu negocio.</small>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+/* ============================================================
+   MD Solutions — Media queries
+============================================================ */
+
+/* ---------- Laptop / tablet horizontal ---------- */
+@media (max-width: 1040px) {
+  .bento > .col-3, .bento > .col-4, .bento > .col-5 { grid-column: span 6; }
+  .bento > .col-7, .bento > .col-8, .bento > .col-9 { grid-column: span 12; }
+  .bento > .intro { grid-column: span 12; }
+  .projects { grid-template-columns: repeat(2, 1fr); }
+  .grid-4 { grid-template-columns: repeat(2, 1fr); }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .step--end { grid-column: span 2; }
+  .contact { grid-template-columns: 1fr; }
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 860px) {
+  .section { padding-top: 88px; }
+  .svc { grid-template-columns: 1fr; gap: 8px; }
+  .svc__media, .svc:nth-child(even) .svc__media { order: -1; min-height: 0; aspect-ratio: 16 / 10; }
+  .svc__text, .svc:nth-child(even) .svc__text { padding: 18px 8px 10px; }
+  .grid-3 { grid-template-columns: 1fr; }
+  .reasons { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .container, .container--narrow { width: calc(100% - 32px); }
+  .page { padding-bottom: 72px; border-radius: 0 0 24px 24px; }
+  .card { padding: 22px; }
+
+  .dock { bottom: 14px; padding: 6px; max-width: calc(100% - 16px); }
+  .dock a { padding: 11px 8px; font-size: 13.5px; }
+  .dock a[aria-current="page"]::after { bottom: 4px; }
+
+  .hero { padding: 100px 0 120px; }
+  .hero__tile { width: 150px; height: 150px; border-radius: 38px; }
+  .hero__tile .logo { --s: 154px; }
+  .hero__bubble { position: static; margin: 18px auto 0; border-radius: 18px; }
+  .hero__mark { margin: 26px auto 30px; display: flex; flex-direction: column; align-items: center; }
+  .hero__actions { gap: 20px; }
+  .page-hero { padding-top: 120px; }
+
+  .stack { gap: 28px; }
+  .stack-card { padding: 14px; top: calc(14px + var(--i, 0) * 10px); }
+  .stack-card__media { height: clamp(170px, 32vh, 300px); }
+  .stack-card__body { padding: 16px 6px 6px; }
+  .stack-card__foot > span { display: none; }
+
+  .bento > * { grid-column: span 12 !important; }
+  .projects, .grid-4, .steps, .reasons, .form__row { grid-template-columns: 1fr; }
+  .step--end { grid-column: auto; }
+  .step { min-height: 0; }
+  .step::before { padding-bottom: 18px; }
+  .promo { min-height: 200px; }
+
+  .footer { padding-bottom: 96px; }
+  .footer__bottom { flex-direction: column; align-items: center; text-align: center; }
+  .footer__bottom > div, .footer__bottom > div:last-child { text-align: center; justify-items: center; }
+}
+
+@media (max-width: 380px) {
+  .dock a { padding: 10px 6px; font-size: 12.5px; }
+}
+
+/* ---------- Pantallas bajas: sin apilado ni footer fijo ---------- */
+@media (max-height: 600px) {
+  .stack-card { position: relative; top: auto; }
+  .footer { position: relative; min-height: 0; }
+  .hero { min-height: 0; }
+}
+
+/* ---------- Historia y línea de tiempo ---------- */
+@media (max-width: 860px) {
+  .story { grid-template-columns: 1fr; gap: 20px; }
+  .story .story__media { min-height: 0; aspect-ratio: 16 / 9; }
+
+  /* Línea de tiempo: columnas más juntas */
+  .htl { --col: 165px; --body: 215px; --half: 232px; padding: 20px 0 24px 22px; }
+  .htl__head { padding-right: 22px; }
+  .htl__hint { font-size: 13px; }
+  .htl__scroller { padding-right: 22px; -webkit-overflow-scrolling: touch; }
+}
+@media (max-width: 640px) {
+  .topbar__link { padding: 8px 13px; font-size: 14px; }
+  .lang__opt { padding: 5px 10px; }
+}
